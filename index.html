@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de Algoritmos de Ordenamiento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Visualizador de Algoritmos</h1>
+            <p>Observa cómo funcionan los algoritmos de ordenamiento en tiempo real</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="arraySize">Tamaño del array:</label>
+                <input type="range" id="arraySize" min="10" max="100" value="40">
+                <span id="sizeValue">40</span>
+            </div>
+
+            <div class="control-group">
+                <label for="speed">Velocidad:</label>
+                <input type="range" id="speed" min="1" max="100" value="50">
+                <span id="speedValue">50</span>
+            </div>
+
+            <div class="control-group">
+                <button id="generateBtn" class="btn">🔄 Nuevo Array</button>
+                <button id="startBtn" class="btn primary">▶️ Iniciar</button>
+                <button id="resetBtn" class="btn secondary">⏹️ Detener</button>
+            </div>
+        </div>
+
+        <div class="algorithm-selector">
+            <label for="algorithm">Algoritmo:</label>
+            <select id="algorithm">
+                <option value="bubbleSort">Bubble Sort</option>
+                <option value="selectionSort">Selection Sort</option>
+                <option value="insertionSort">Insertion Sort</option>
+                <option value="quickSort">Quick Sort</option>
+                <option value="mergeSort">Merge Sort</option>
+            </select>
+        </div>
+
+        <div class="visualization">
+            <canvas id="canvas" width="800" height="400"></canvas>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-label">Comparaciones:</span>
+                <span id="comparisons">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Intercambios:</span>
+                <span id="swaps">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Tiempo:</span>
+                <span id="time">0ms</span>
+            </div>
+        </div>
+
+        <div class="info">
+            <h3> Como funciona:</h3>
+            <div class="color-legend">
+                <div class="legend-item">
+                    <div class="color-box default"></div>
+                    <span>Elementos normales</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box comparing"></div>
+                    <span>Comparando</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box swapping"></div>
+                    <span>Intercambiando</span>
+                </div>
+                <div class="legend-item">
+                    <div class="color-box sorted"></div>
+                    <span>Ordenado</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
